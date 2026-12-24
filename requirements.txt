@@ -1,0 +1,6 @@
+docling
+sympy
+pandas
+streamlit
+sqlite-utils
+rapidfuzz
