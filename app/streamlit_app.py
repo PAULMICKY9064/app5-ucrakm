@@ -30,8 +30,11 @@ query = st.text_input("Ask a request (e.g. calculate 2+2 or find text)")
 if st.button("Process") and query:
     if "calculate" in query.lower() or any(op in query for op in ["+", "-", "*", "/"]):
         # simple calc demo
-        result = calculate(query.replace("calculate", "").strip())
-        st.write("Calculation result (deterministic):")
-        st.json(result)
+        try:
+            result = calculate(query.replace("calculate", "").strip())
+            st.write("Calculation result (deterministic):")
+            st.json(result)
+        except Exception as e:
+            st.error(str(e))
     else:
         st.info("Matching and advanced queries coming in next phases. Currently supports extraction + basic calc.")
